@@ -90,7 +90,29 @@ body {
 }
 
 .filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
   margin-bottom: 20px;
+}
+
+.capacity-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.capacity-input {
+  width: 110px;
+  background-color: var(--surface);
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 0.9rem;
+  color: var(--text);
 }
 
 .date-field {

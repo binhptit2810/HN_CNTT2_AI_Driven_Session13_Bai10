@@ -3,6 +3,7 @@ import DateField from './DateField.jsx';
 
 export default function RoomsView({onBookRoom}) {
   const [date, setDate] = useState('2027-03-15');
+  const [minPeople, setMinPeople] = useState('');
   const [rooms, setRooms] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -32,6 +33,17 @@ export default function RoomsView({onBookRoom}) {
     };
   }, [date]);
 
+  const trimmedMin = minPeople.trim();
+  const parsedMin = Number(trimmedMin);
+  const capacityError =
+    trimmedMin !== '' && (Number.isNaN(parsedMin) || parsedMin < 0)
+      ? 'Số người dự họp phải là số không âm'
+      : '';
+  const visibleRooms =
+    trimmedMin === '' || capacityError
+      ? rooms
+      : rooms.filter((room) => room.capacity >= parsedMin);
+
   return (
     <section className="page-section">
       <h1 className="page-title">Phòng họp</h1>
@@ -44,15 +56,28 @@ export default function RoomsView({onBookRoom}) {
           className="date-pill"
           ariaLabel="Lọc theo ngày"
         />
+        <label className="capacity-filter">
+          <span>Số người tối thiểu:</span>
+          <input
+            type="text"
+            inputMode="numeric"
+            value={minPeople}
+            onChange={(event) => setMinPeople(event.target.value)}
+            placeholder="Tất cả"
+            aria-label="Lọc theo số người"
+            className="capacity-input"
+          />
+        </label>
       </div>
 
+      {capacityError && <p className="feedback error">{capacityError}</p>}
       {error && <p className="feedback error">{error}</p>}
 
       {loading ? (
         <p className="muted-text">Đang tải danh sách phòng...</p>
       ) : (
         <div className="card-grid">
-          {rooms.map((room) => {
+          {visibleRooms.map((room) => {
             const slots = room.bookedSlots || [];
             return (
               <article key={room.id} className="card">
