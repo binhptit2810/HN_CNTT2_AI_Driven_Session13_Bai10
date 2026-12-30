@@ -1,0 +1,49 @@
+﻿commit c95524117e86d8be474867cab01c7ab232a60d64
+Author: Your Name <you@example.com>
+Date:   Wed Dec 30 09:13:37 2026 +0700
+
+    fix: validate positive integer capacity, add empty state and unit tests
+
+ src/RoomsView.jsx        | 24 +++++++++++++-----------
+ src/roomFilter.js        | 19 +++++++++++++++++++
+ src/styles.css           |  4 ++++
+ tests/roomFilter.test.js | 41 +++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 77 insertions(+), 11 deletions(-)
+
+commit c138b994eb6ede54f4fac0a1308a667d74833faf
+Author: Your Name <you@example.com>
+Date:   Wed Dec 30 09:12:32 2026 +0700
+
+    feat: add room capacity filter in RoomsView
+
+ src/RoomsView.jsx | 27 ++++++++++++++++++++++++++-
+ src/styles.css    | 22 ++++++++++++++++++++++
+ 2 files changed, 48 insertions(+), 1 deletion(-)
+
+commit 914c82d66e6d9beaff1afdfb8360f36eaf74f278
+Author: Your Name <you@example.com>
+Date:   Wed Dec 30 09:12:12 2026 +0700
+
+    chore: starting point
+
+ .gitignore                |    3 +
+ AGENTS.md                 |   14 +
+ index.html                |   12 +
+ package-lock.json         | 1792 +++++++++++++++++++++++++++++++++++++++++++++
+ package.json              |   23 +
+ server/db.js              |   31 +
+ server/index.js           |  301 ++++++++
+ src/App.jsx               |   51 ++
+ src/BookingForm.jsx       |  243 ++++++
+ src/DateField.jsx         |   31 +
+ src/MyBookingsView.jsx    |  160 ++++
+ src/RoomsView.jsx         |   88 +++
+ src/date.js               |   50 ++
+ src/main.jsx              |    5 +
+ src/styles.css            |  428 +++++++++++
+ tests/booking.api.test.js |  625 ++++++++++++++++
+ tests/date.test.js        |   60 ++
+ tests/safety.api.test.js  |   59 ++
+ tests/server-helper.js    |   56 ++
+ vite.config.js            |    4 +
+ 20 files changed, 4036 insertions(+)
