@@ -115,6 +115,10 @@ body {
   color: var(--text);
 }
 
+.filter-feedback {
+  margin-bottom: 16px;
+}
+
 .date-field {
   position: relative;
   display: inline-flex;

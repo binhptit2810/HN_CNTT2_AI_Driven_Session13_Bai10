@@ -1,5 +1,6 @@
 import {useEffect, useState} from 'react';
 import DateField from './DateField.jsx';
+import {filterRoomsByCapacity, parseMinCapacity} from './roomFilter.js';
 
 export default function RoomsView({onBookRoom}) {
   const [date, setDate] = useState('2027-03-15');
@@ -33,16 +34,8 @@ export default function RoomsView({onBookRoom}) {
     };
   }, [date]);
 
-  const trimmedMin = minPeople.trim();
-  const parsedMin = Number(trimmedMin);
-  const capacityError =
-    trimmedMin !== '' && (Number.isNaN(parsedMin) || parsedMin < 0)
-      ? 'Số người dự họp phải là số không âm'
-      : '';
-  const visibleRooms =
-    trimmedMin === '' || capacityError
-      ? rooms
-      : rooms.filter((room) => room.capacity >= parsedMin);
+  const {minCapacity, error: capacityError} = parseMinCapacity(minPeople);
+  const visibleRooms = capacityError ? rooms : filterRoomsByCapacity(rooms, minCapacity);
 
   return (
     <section className="page-section">
@@ -65,16 +58,25 @@ export default function RoomsView({onBookRoom}) {
             onChange={(event) => setMinPeople(event.target.value)}
             placeholder="Tất cả"
             aria-label="Lọc theo số người"
+            aria-invalid={Boolean(capacityError)}
             className="capacity-input"
           />
         </label>
       </div>
 
-      {capacityError && <p className="feedback error">{capacityError}</p>}
+      {capacityError && (
+        <p className="feedback error filter-feedback" role="alert">
+          {capacityError}
+        </p>
+      )}
       {error && <p className="feedback error">{error}</p>}
 
       {loading ? (
         <p className="muted-text">Đang tải danh sách phòng...</p>
+      ) : visibleRooms.length === 0 ? (
+        <p className="muted-text">
+          Không có phòng họp nào đáp ứng sức chứa từ {minCapacity} người trở lên.
+        </p>
       ) : (
         <div className="card-grid">
           {visibleRooms.map((room) => {
